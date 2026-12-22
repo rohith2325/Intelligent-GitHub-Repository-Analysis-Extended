@@ -9,8 +9,8 @@ from app.models.schemas import (
 
 class GeminiService:
     def __init__(self):
-        self.default_model = "gemini-2.0-flash"
-        self.fallback_model = "gemini-1.5-flash"
+        self.default_model = settings.GEMINI_MODEL
+        self.fallback_model = "gemini-3.5-flash-lite"
 
     def _get_api_key(self, custom_key: Optional[str] = None) -> str:
         key = (custom_key or settings.GEMINI_API_KEY or "").strip()
@@ -99,7 +99,7 @@ class GeminiService:
 
         tech_list = [f"{t.name} ({t.category})" for t in tech.technologies[:12]]
         prompt = f"""
-You are an expert software architect evaluating a GitHub repository for an MCA Mini Project Viva & Review.
+You are an expert software architect evaluating a GitHub repository for a comprehensive technical project review and architecture assessment.
 Repository: {metadata.full_name}
 Description: {metadata.description or 'No description provided'}
 Primary Language: {tech.primary_language}
@@ -278,7 +278,7 @@ Return ONLY clean JSON.
             file_list_summary.append(f"- {pf.get('path')} (Functions: {', '.join(fns)})")
 
         system_prompt = (
-            "You are an AI code assistant for GitHub Project Analyzer. "
+            "You are the AI code assistant for RepoMind AI - Extended. "
             "Your job is to answer questions about the analyzed repository accurately and clearly. "
             "Where possible, cite specific file paths. If information cannot be verified or is not present "
             "in the repository, communicate uncertainty honestly."

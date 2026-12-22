@@ -62,7 +62,7 @@ export const VivaPrepTab: React.FC<VivaPrepTabProps> = ({ analysis }) => {
           }`}
         >
           <GraduationCap className="w-4 h-4" />
-          <span>MCA Viva Examination Prep</span>
+          <span>Technical Interview Preparation</span>
           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-black/30">
             {viva_questions.length}
           </span>
@@ -89,7 +89,7 @@ export const VivaPrepTab: React.FC<VivaPrepTabProps> = ({ analysis }) => {
             <div>
               <h2 className="text-xl font-bold text-white flex items-center space-x-2">
                 <GraduationCap className="w-5 h-5 text-indigo-400" />
-                <span>MCA Mini Project Viva & Defense Questions</span>
+                <span>Technical Interview & Project Questions</span>
               </h2>
               <p className="text-xs text-slate-400 mt-1">
                 Technical questions tailored specifically to the technologies, classes, and architectural decisions in this repository.

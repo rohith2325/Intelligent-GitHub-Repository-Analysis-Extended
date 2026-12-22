@@ -1,16 +1,16 @@
 Write-Host "=====================================================================" -ForegroundColor Cyan
-Write-Host " GitHub Project Analyzer: AI-Powered Source Code Analysis" -ForegroundColor Green
-Write-Host " MCA Mini Project" -ForegroundColor Yellow
+Write-Host " RepoMind AI - Extended" -ForegroundColor Green
+Write-Host " AI-Powered GitHub Repository Intelligence Platform" -ForegroundColor Yellow
 Write-Host "=====================================================================" -ForegroundColor Cyan
 
-Write-Host "Starting FastAPI Backend Server on http://127.0.0.1:8000..." -ForegroundColor White
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot/backend'; ./venv/Scripts/Activate.ps1; uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload"
+Write-Host "`nStarting FastAPI Backend Server on http://127.0.0.1:8002..." -ForegroundColor White
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot/backend'; ./venv/Scripts/Activate.ps1; uvicorn app.main:app --host 127.0.0.1 --port 8002 --reload"
 
 Start-Sleep -Seconds 2
 
-Write-Host "Starting React + Vite Frontend on http://localhost:3000..." -ForegroundColor White
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$PSScriptRoot/frontend'; npm run dev"
+Write-Host "Starting React + Vite Frontend..." -ForegroundColor White
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot/frontend'; npm run dev"
 
-Write-Host "`nServers launched successfully!" -ForegroundColor Green
-Write-Host "Frontend: http://localhost:3000" -ForegroundColor Cyan
-Write-Host "Backend API Docs: http://127.0.0.1:8000/docs" -ForegroundColor Cyan
+Write-Host "`nRepoMind AI - Extended startup initiated!" -ForegroundColor Green
+Write-Host "Frontend: Check the Vite terminal for its URL." -ForegroundColor Cyan
+Write-Host "Backend API Docs: http://127.0.0.1:8002/docs" -ForegroundColor Cyan

@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import { FullRepoAnalysis, UserConfig } from './types';
 import { analyzeRepository } from './services/api';
+import { saveAnalysis } from './services/database';
+import { HistoryModal } from './components/HistoryModal';
 import { Navbar } from './components/Navbar';
 import { RepoInput } from './components/RepoInput';
 import { OverviewTab } from './components/OverviewTab';
@@ -15,12 +17,48 @@ import { AIChatTab } from './components/AIChatTab';
 import { VivaPrepTab } from './components/VivaPrepTab';
 import { ApiKeyModal } from './components/ApiKeyModal';
 import { ExportModal } from './components/ExportModal';
+import { Session } from '@supabase/supabase-js';
+import { supabase } from './lib/supabase';
+import { Auth } from './components/Auth';
 
 export const App: React.FC = () => {
   const [analysis, setAnalysis] = useState<FullRepoAnalysis | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<string>('overview');
+  const [session, setSession] = useState<Session | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [passwordRecoveryRequired, setPasswordRecoveryRequired] = useState(false);
+  const [currentAnalysisId, setCurrentAnalysisId] = useState<string | null>(null);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (mounted) {
+        if (event === 'PASSWORD_RECOVERY') {
+          setPasswordRecoveryRequired(true);
+        }
+
+        setSession(newSession);
+        setAuthLoading(false);
+      }
+    });
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (mounted) {
+        setSession(session);
+        setAuthLoading(false);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   // User credentials
   const [config, setConfig] = useState<UserConfig>(() => {
@@ -39,19 +77,63 @@ export const App: React.FC = () => {
     localStorage.setItem('git_analyzer_github_token', newConfig.githubToken);
   };
 
+  const handleSelectAnalysis = (
+    id: string,
+    savedAnalysis: FullRepoAnalysis
+  ) => {
+    setAnalysis(savedAnalysis);
+    setCurrentAnalysisId(id);
+    setActiveTab('overview');
+    setError(null);
+    setIsHistoryOpen(false);
+  };
+
   const handleAnalyze = async (url: string) => {
     setIsLoading(true);
     setError(null);
+    setCurrentAnalysisId(null);
+
     try {
-      const data = await analyzeRepository(url, config.githubToken, config.geminiApiKey);
+      const data = await analyzeRepository(
+        url,
+        config.githubToken,
+        config.geminiApiKey
+      );
+
       setAnalysis(data);
       setActiveTab('overview');
+
+      try {
+        const savedId = await saveAnalysis(session!.user.id, data);
+        setCurrentAnalysisId(savedId);
+        console.log('Analysis saved to Supabase:', savedId);
+      } catch (saveError) {
+        console.error('Analysis generated but database saving failed:', saveError);
+        setError('Analysis completed, but saving to your account failed. Your current results are still available.');
+      }
     } catch (err: any) {
       setError(err.message || 'An unexpected error occurred while analyzing repository.');
     } finally {
       setIsLoading(false);
     }
   };
+
+  if (authLoading) {
+      return (
+        <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">
+          Checking your session...
+        </div>
+      );
+    }
+
+    if (!session || passwordRecoveryRequired) {
+      return (
+        <Auth
+          isRecoveryMode={passwordRecoveryRequired}
+          onPasswordResetComplete={() => setPasswordRecoveryRequired(false)}
+        />
+      );
+    }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
@@ -60,6 +142,7 @@ export const App: React.FC = () => {
         config={config}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenExport={() => setIsExportOpen(true)}
+        onOpenHistory={() => setIsHistoryOpen(true)}
         analysis={analysis}
       />
 
@@ -174,13 +257,22 @@ export const App: React.FC = () => {
           isOpen={isExportOpen}
           onClose={() => setIsExportOpen(false)}
           analysis={analysis}
+          userId={session.user.id}
+          analysisId={currentAnalysisId}
         />
       )}
+
+      <HistoryModal
+        isOpen={isHistoryOpen}
+        onClose={() => setIsHistoryOpen(false)}
+        userId={session.user.id}
+        onSelectAnalysis={handleSelectAnalysis}
+      />      
 
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500">
         <p>
-          GitHub Project Analyzer • MCA Mini Project • Built with FastAPI, React, TypeScript, and Google Gemini AI
+          RepoMind AI - Extended • AI-Powered GitHub Repository Intelligence • Built with FastAPI, React, TypeScript, and Google Gemini AI
         </p>
       </footer>
     </div>

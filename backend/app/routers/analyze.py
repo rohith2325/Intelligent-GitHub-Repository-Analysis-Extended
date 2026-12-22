@@ -18,7 +18,7 @@ async def analyze_repository(request: RepoInputRequest):
     3. Detects programming languages, frameworks, manifests and dependencies.
     4. Performs static AST / syntactic parsing on key source files.
     5. Maps module relationships and dependency graph.
-    6. Synthesizes setup guide and MCA viva examination questions.
+    6. Synthesizes setup guide and viva examination questions.
     7. Generates AI architecture overview & project summary with Google Gemini.
     """
     owner, repo = github_service.parse_repo_url(request.url)

@@ -2,11 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { X, Download, FileText, Globe, Code, Copy, Check, GraduationCap, Wrench, Briefcase } from 'lucide-react';
 import { FullRepoAnalysis } from '../types';
 import { exportReport, exportRoleReport } from '../services/api';
+import { saveRoleReport } from '../services/database';
 
 interface ExportModalProps {
   isOpen: boolean;
   onClose: () => void;
   analysis: FullRepoAnalysis;
+  userId: string;
+  analysisId: string | null;
 }
 
 type ExportType = 'markdown' | 'html' | 'json';
@@ -16,6 +19,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   isOpen,
   onClose,
   analysis,
+  userId,
+  analysisId,
 }) => {
   const [exportType, setExportType] = useState<ExportType>('markdown');
   const [reportRole, setReportRole] = useState<ReportRole>('student');
@@ -69,6 +74,18 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     try {
       const result = await exportRoleReport(role, analysis);
       setContent(result);
+
+      if (!analysisId) {
+        setError('Report generated, but the analysis is not saved to your account yet.');
+      } else {
+        try {
+          await saveRoleReport(userId, analysisId, role, result);
+          console.log(`${role} report saved to Supabase.`);
+        } catch (saveError) {
+          console.error('Report saving failed:', saveError);
+          setError('Report generated successfully, but saving it to your account failed.');
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Report generation failed.');
     } finally {

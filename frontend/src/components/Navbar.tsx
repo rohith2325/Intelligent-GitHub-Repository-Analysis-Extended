@@ -1,4 +1,6 @@
 import React from 'react';
+import { LogOut, History } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 import { Sparkles, Key, Download, Cpu, BookOpen, FolderGit2 } from 'lucide-react';
 import { FullRepoAnalysis, UserConfig } from '../types';
 
@@ -6,6 +8,7 @@ interface NavbarProps {
   config: UserConfig;
   onOpenSettings: () => void;
   onOpenExport: () => void;
+  onOpenHistory: () => void;
   analysis: FullRepoAnalysis | null;
 }
 
@@ -13,6 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   config,
   onOpenSettings,
   onOpenExport,
+  onOpenHistory,
   analysis,
 }) => {
   const hasGeminiKey = Boolean(config.geminiApiKey?.trim());
@@ -28,10 +32,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-lg font-bold bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">
-                Git Analyzer
+                RepoMind AI
               </span>
               <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                MCA Mini Project
+                EXTENDED EDITION
               </span>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">
@@ -77,6 +81,32 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>Export Report</span>
             </button>
           )}
+
+          {/* History Button */}
+          <button
+            onClick={onOpenHistory}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors"
+            title="View saved analyses"
+          >
+            <History className="w-4 h-4" />
+            <span>History</span>
+          </button>
+
+          {/* Logout Button */}
+          <button
+            onClick={async () => {
+              const { error } = await supabase.auth.signOut();
+              if (error) {
+                alert(error.message);
+              }
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition-colors"
+            title="Logout"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Logout</span>
+          </button>
+
         </div>
       </div>
     </header>

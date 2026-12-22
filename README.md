@@ -1,235 +1,358 @@
-# GitHub Project Analyzer: An AI-Powered Source Code Analysis and Repository Understanding System
-### MCA Mini Project • Project Domain: Web Development, Artificial Intelligence and Static Source Code Analysis
+RepoMind AI – Extended
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?style=flat&logo=fastapi)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-19.0+-61DAFB.svg?style=flat&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-3178C6.svg?style=flat&logo=typescript)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4+-38B2AC.svg?style=flat&logo=tailwind-css)](https://tailwindcss.com)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-Free_API_Key-4285F4.svg?style=flat&logo=google)](https://aistudio.google.com)
-[![Pytest](https://img.shields.io/badge/Pytest-Passed-green.svg?style=flat&logo=pytest)](https://pytest.org)
+AI-Powered GitHub Repository Intelligence & Code Analysis Platform
 
----
-
-## 1. Introduction & Overview
-
-Software projects often contain dozens or hundreds of files, nested directories, declared dependencies, and interconnected modules. Understanding an unfamiliar codebase is notoriously challenging for students, educators, and beginner developers. 
-
-The **GitHub Project Analyzer** is an end-to-end web-based application that analyzes publicly accessible GitHub repositories. Users enter any repository URL (or `owner/repo`) to inspect:
-- Comprehensive repository metadata, size, licensing, stars, forks, and default branch
-- Language distribution, percentages, and metrics
-- Technology & framework detection from dependency manifests (`package.json`, `requirements.txt`, `pom.xml`, `Dockerfile`, etc.)
-- Static AST (Abstract Syntax Tree) decomposition of classes, functions, parameters, return types, decorators, and entry points without executing untrusted code
-- Module relationship & dependency graph visualization
-- Automated installation prerequisites, environment variables, startup and test commands
-- **MCA Viva Examination Prep Generator** with categorized technical questions, model answers, and study mode
-- **Google Gemini AI Integration** (using Google's **Free Gemini API Key**) for high-level architecture overviews, file/function walkthroughs, and interactive repository Q&A
-- One-click report export to **Markdown (`.md`)**, **Print-Ready HTML/PDF**, and **JSON**.
+"FastAPI" (https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi)
+"React" (https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react)
+"Gemini AI" (https://img.shields.io/badge/AI-Google_Gemini-4285F4?logo=google)
+"Supabase" (https://img.shields.io/badge/Database-Supabase-3ECF8E?logo=supabase)
+"Tailwind CSS" (https://img.shields.io/badge/Styling-Tailwind_CSS-38B2AC?logo=tailwindcss)
 
 ---
 
-## 2. System Architecture & 6 Modules
+1. Project Overview
 
-```
-User (Browser)
-      │
-      ▼
-React 19 + TypeScript Frontend (Port 3000)
-      │  (REST API calls)
-      ▼
-FastAPI Python Backend (Port 8000)
- ├── Module 1: Repository Input & Metadata (GitHub REST API)
- ├── Module 2: File Structure & Tech Stack Detection (Manifest Parser)
- ├── Module 3: Source Code & AST Analysis (Python AST, JS/TS Regex Parser)
- ├── Module 4: AI Explanation Engine (Google Gemini Generative AI)
- ├── Module 5: Setup Guide & MCA Viva Question Generator
- └── Module 6: Report Export & Module Relationship Graph
-```
+RepoMind AI – Extended is an AI-powered web application designed to analyze GitHub repositories and help developers, students and recruiters understand unfamiliar codebases.
 
-| Module | Core Functionality |
-|---|---|
-| **Module 1: Repository Input & Metadata** | Validates URL formats (`https://github.com/owner/repo` or `owner/repo`), handles rate limits, fetches description, stars, forks, license, README, and full recursive Git Tree. |
-| **Module 2: File Structure & Technology Analysis** | Classifies files (`source`, `test`, `doc`, `config`, `build`, `asset`), detects languages, inspects manifests (`package.json`, `requirements.txt`, `pom.xml`, `Dockerfile`) to identify frameworks. |
-| **Module 3: Source Code & Dependency Analysis** | Statically analyzes source files using Python's built-in `ast` module and static syntax parsers for JS/TS/Java/C++. Extracts classes, methods, functions, decorators, imports, exports, and entry points. Maps cross-module import relationships. |
-| **Module 4: AI-Powered Explanation (Google Gemini)** | Connects to the **Google Free Gemini API** (`gemini-2.0-flash` / `gemini-1.5-flash`). Generates executive architecture summaries, explains any selected file/function, and powers an interactive codebase chat assistant. |
-| **Module 5: Setup Guide & Viva Question Generator** | Synthesizes prerequisites, virtual environment creation, installation commands, execution steps, and generates 8-15 categorized MCA Viva defense questions with model answers. |
-| **Module 6: Report & Visualization** | Renders an interactive 6-tab developer dashboard with an interactive module relationship network, syntax-highlighted code viewer, and exports reports to Markdown, HTML/PDF, and JSON. |
+Users can enter a GitHub repository URL and receive detailed information about its structure, technologies, source code, dependencies and architecture.
 
----
+The extended application also includes user authentication, cloud database persistence, saved analysis history and role-based report generation.
 
-## 3. Google Free Gemini API Key Setup
+Key Features
 
-This project uses the official Google Gemini Generative Language API, which offers a **100% free tier** for developers and students.
-
-### How to get your free key:
-1. Visit **Google AI Studio**: [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-2. Sign in with any standard Google account.
-3. Click **"Create API key"** and copy the generated key (`AIzaSy...`).
-4. You can configure your key in either of two ways:
-   - **Option A (Web UI - Recommended):** Click the **"Add Free Gemini Key"** or Key icon in the top navigation bar of the application and paste your key. It is securely saved in your browser's local storage.
-   - **Option B (`.env` file):** Open `backend/.env` and paste:
-     ```env
-     GEMINI_API_KEY=AIzaSyYourGeneratedKeyHere
-     GEMINI_MODEL=gemini-2.0-flash
-     ```
-
-> **Note:** If no Gemini API key is provided, the application will still perform 100% of the static AST parsing, file classification, dependency detection, setup synthesis, and rule-based viva question generation seamlessly!
+- GitHub repository analysis using the GitHub REST API.
+- Repository metadata, languages, stars, forks and licensing information.
+- Automatic technology and framework detection.
+- Static source code and AST analysis.
+- Interactive module dependency graph.
+- Automated setup instructions.
+- Viva preparation questions and answers.
+- Google Gemini AI-powered explanations and repository conversations.
+- Student, Developer and Recruiter reports.
+- Markdown, HTML and JSON report exports.
+- Supabase email/password authentication.
+- User-specific repository and analysis storage.
+- Saved analysis history with the ability to reopen previous analyses.
+- Persistent role-based reports.
+- User data protection through Supabase Row Level Security (RLS).
 
 ---
 
-## 4. Quick Start & Execution
+2. Technology Stack
 
-### Option A: One-Click Launcher (Windows Batch)
-Double-click `start.bat` in the project root:
-```bat
-start.bat
-```
-This automatically boots both the FastAPI backend and React frontend.
+Technology| Purpose
+React 19| Frontend interface
+TypeScript| Type-safe frontend development
+Vite| Frontend development and build
+Tailwind CSS| Responsive UI styling
+Python| Backend development
+FastAPI| REST API
+Google Gemini| AI-powered repository understanding
+GitHub REST API| Repository information retrieval
+Supabase Auth| User authentication
+Supabase PostgreSQL| Persistent data storage
+Supabase RLS| User-specific data protection
+Pytest| Backend testing
+Netlify| Frontend deployment
+Render| Backend deployment
 
 ---
 
-### Option B: PowerShell Launcher
-Right-click or run in PowerShell:
-```powershell
-./start.ps1
-```
+3. Main Application Modules
+
+Module 1 – Repository Analysis
+
+- Accepts GitHub repository URLs.
+- Retrieves repository metadata.
+- Handles repository information and GitHub API requests.
+
+Module 2 – Technology Detection
+
+- Identifies programming languages.
+- Detects frameworks and dependencies.
+- Examines project configuration and dependency files.
+
+Module 3 – Static Code Analysis
+
+- Analyzes supported source files.
+- Identifies classes, functions, methods and imports.
+- Extracts code structure without executing repository code.
+
+Module 4 – Gemini AI Assistant
+
+- Generates project summaries.
+- Explains selected source files.
+- Answers questions about the analyzed repository.
+- Helps users understand unfamiliar codebases.
+
+Module 5 – Viva Preparation
+
+- Generates technical questions and model answers.
+- Provides project setup instructions.
+- Helps students prepare for project demonstrations and evaluations.
+
+Module 6 – Reports and Visualization
+
+- Interactive dashboard.
+- Module dependency graph.
+- Student report.
+- Developer report.
+- Recruiter report.
+- Markdown, HTML and JSON exports.
 
 ---
 
-### Option C: Manual Command Line Execution
+4. Extended Features
 
-#### 1. Backend (FastAPI):
-```bash
-# Navigate to backend
+User Authentication
+
+Supabase authentication provides:
+
+- User registration.
+- Email and password login.
+- Logout.
+- Session persistence.
+- Forgot-password email request.
+
+Password recovery will be verified on the deployed application.
+
+Cloud Database Storage
+
+The application stores user-specific information in Supabase:
+
+- Repository information.
+- Complete repository analysis results.
+- Analysis history.
+- Student reports.
+- Developer reports.
+- Recruiter reports.
+
+Analysis History
+
+Users can:
+
+- View previously saved analyses.
+- Reopen an earlier repository analysis.
+- Continue exploring an existing analysis without running it again.
+- Access their saved history after refreshing or logging in again.
+
+Data Privacy
+
+Supabase Row Level Security policies restrict access to records belonging to the authenticated user.
+
+---
+
+5. Google Gemini API Configuration
+
+RepoMind AI uses the Google Gemini API for AI-powered functionality.
+
+Get an API key
+
+1. Visit "Google AI Studio" (https://aistudio.google.com/app/apikey).
+2. Sign in with your Google account.
+3. Create an API key.
+4. Configure the key in the application settings or backend environment.
+
+Backend environment variables
+
+Create "backend/.env":
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.8-flash
+GITHUB_TOKEN=your_github_token
+
+The application also supports the "REPOMIND_GEMINI_KEY" environment variable as a fallback for the Gemini API key.
+
+Important: Never upload actual API keys or secret environment files to GitHub.
+
+---
+
+6. Supabase Configuration
+
+The extended application uses Supabase for authentication and persistent data storage.
+
+Configure these frontend environment variables in "frontend/.env":
+
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+
+The Supabase project must have the extended database tables and corresponding Row Level Security policies configured.
+
+The frontend uses the Supabase publishable key. Never expose a service-role key in frontend code.
+
+---
+
+7. Installation and Local Execution
+
+Requirements
+
+- Python 3.10 or later.
+- Node.js and npm.
+- Git.
+- Gemini API key.
+- Supabase project credentials.
+
+Backend Setup
+
+Open a terminal:
+
 cd backend
 
-# Activate virtual environment
-# On Windows:
+Create and activate a virtual environment if one does not already exist:
+
+python -m venv venv
 venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
 
-# Launch FastAPI server
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-```
-Backend API documentation is available at: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+Install dependencies:
 
-#### 2. Frontend (React + Vite):
-```bash
-# In a new terminal, navigate to frontend
+pip install -r requirements.txt
+
+Start FastAPI:
+
+uvicorn app.main:app --host 127.0.0.1 --port 8002 --reload
+
+API documentation:
+
+"http://127.0.0.1:8002/docs"
+
+Frontend Setup
+
+Open another terminal:
+
 cd frontend
-
-# Start development server
+npm install
 npm run dev
-```
-Open your browser at: [http://localhost:3000](http://localhost:3000)
+
+Open the local URL printed by Vite in the terminal.
+
+Production Build
+
+From the frontend directory:
+
+npm run build
 
 ---
 
-## 5. Running Unit Tests (Pytest)
+8. Running Tests
 
-The project includes unit tests verifying URL parsing, file classification, Python AST parsing, TypeScript syntax parsing, and Viva question synthesis:
+The backend includes a Pytest test suite.
 
-```bash
-cd backend
-./venv/Scripts/pytest tests
-```
-Output:
-```text
-============================= test session starts =============================
-platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0
-rootdir: C:\Users\moham\Documents\Git Analyzer\backend
-collected 5 items
+From the backend directory:
 
-tests\test_analyzer.py .....                                             [100%]
+venv\Scripts\python.exe -m pytest tests
 
-============================== 5 passed in 1.42s ==============================
-```
+The frontend production build can be checked using:
+
+cd frontend
+npm run build
 
 ---
 
-## 6. Deployment (Netlify + Render)
+9. Deployment
 
-The React frontend can be hosted on Netlify, but the FastAPI backend must also be deployed because Netlify serves static frontend files. This repository includes a Render blueprint for the backend.
+The application uses a separate frontend and backend deployment architecture.
 
-1. Deploy the backend on Render by creating a new Blueprint from this repository and applying `render.yaml`. Set `GEMINI_API_KEY` in the Render service if you want to enable Gemini features. After deployment, copy the backend service URL (for example, `https://your-service.onrender.com`).
-2. In Netlify, import this repository as a new site. The root `netlify.toml` configures the frontend build and SPA routing.
-3. In the Netlify site's **Site configuration → Environment variables**, add `VITE_API_BASE_URL` with the Render backend URL, without a trailing slash or `/api` (for example, `https://your-service.onrender.com`).
-4. Trigger a new Netlify deploy so the environment variable is included in the frontend build.
-5. Verify the backend is reachable at `https://your-service.onrender.com/api/health`, then open the Netlify site and analyze a repository.
+Backend – Render
 
-The frontend uses `/api` automatically in local development, where Vite proxies requests to `http://127.0.0.1:8000`.
+1. Connect the project repository to Render.
+2. Deploy the FastAPI backend using the project's Render configuration.
+3. Configure the required environment variables.
+4. Copy the deployed backend URL.
+5. Verify the health endpoint:
+
+"https://your-backend.onrender.com/api/health"
+
+Frontend – Netlify
+
+1. Import the project into Netlify.
+2. Configure the frontend build settings using the repository's Netlify configuration.
+3. Add "VITE_API_BASE_URL" with the deployed backend URL.
+4. Add the Supabase frontend environment variables.
+5. Deploy the application.
+
+Supabase Authentication Redirects
+
+After deployment:
+
+1. Open Supabase Authentication settings.
+2. Configure the deployed website as the Site URL.
+3. Add the deployed website URL to the allowed redirect URLs.
+4. Test registration, login, logout and password recovery.
 
 ---
 
-## 7. Project Directory Layout
+10. Project Structure
 
-```
-Git Analyzer/
+GitHub-Project-Analyzer-master/
+│
 ├── backend/
 │   ├── app/
-│   │   ├── config.py                  # App configuration & Gemini settings
-│   │   ├── main.py                    # FastAPI application & CORS setup
+│   │   ├── config.py
+│   │   ├── main.py
 │   │   ├── models/
-│   │   │   └── schemas.py             # Pydantic data models for all 6 modules
-│   │   ├── services/
-│   │   │   ├── github_service.py      # Module 1: GitHub REST API integration
-│   │   │   ├── tech_detector.py       # Module 2: Language & framework detection
-│   │   │   ├── code_parser.py         # Module 3: Static AST code parser & graph builder
-│   │   │   ├── gemini_service.py      # Module 4: Google Gemini Free AI integration
-│   │   │   └── viva_service.py        # Module 5: Setup guide & Viva question generator
-│   │   └── routers/
-│   │       ├── analyze.py             # /api/analyze endpoints
-│   │       ├── ai.py                  # /api/ai/explain-file & /api/ai/chat
-│   │       └── export.py              # /api/export (Markdown, HTML/PDF, JSON)
+│   │   ├── routers/
+│   │   └── services/
 │   ├── tests/
-│   │   └── test_analyzer.py           # Pytest test suite
-│   ├── conftest.py                    # Test configuration
-│   ├── requirements.txt               # Backend dependencies
-│   └── .env                           # Environment variables
+│   ├── requirements.txt
+│   └── .env.example
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.tsx             # Header navigation & settings trigger
-│   │   │   ├── RepoInput.tsx          # URL input, sample pills & loading steps
-│   │   │   ├── OverviewTab.tsx        # Project summary, stats, languages, tech stack
-│   │   │   ├── FileExplorerTab.tsx    # File tree & syntax-highlighted code viewer
-│   │   │   ├── CodeAnalysisTab.tsx    # Classes, functions, decorators & AST breakdown
-│   │   │   ├── DependencyGraphTab.tsx # Visual module relationship network
-│   │   │   ├── AIChatTab.tsx          # Interactive Gemini codebase Q&A chat
-│   │   │   ├── VivaPrepTab.tsx        # Setup instructions & MCA Viva question cards
-│   │   │   ├── ApiKeyModal.tsx        # Google Free Gemini key configuration modal
-│   │   │   └── ExportModal.tsx        # Markdown, HTML/PDF, and JSON export dialog
+│   │   │   ├── Auth.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── HistoryModal.tsx
+│   │   │   ├── ExportModal.tsx
+│   │   │   ├── OverviewTab.tsx
+│   │   │   ├── FileExplorerTab.tsx
+│   │   │   ├── CodeAnalysisTab.tsx
+│   │   │   ├── DependencyGraphTab.tsx
+│   │   │   ├── AIChatTab.tsx
+│   │   │   ├── VivaPrepTab.tsx
+│   │   │   └── ApiKeyModal.tsx
+│   │   │
 │   │   ├── services/
-│   │   │   └── api.ts                 # Frontend API client
+│   │   │   ├── api.ts
+│   │   │   ├── database.ts
+│   │   │   └── history.ts
+│   │   │
+│   │   ├── lib/
+│   │   │   └── supabase.ts
+│   │   │
 │   │   ├── types/
-│   │   │   └── index.ts               # TypeScript interface definitions
-│   │   ├── App.tsx                    # Main dashboard application container
-│   │   ├── index.css                  # Tailwind styles and animations
-│   │   └── main.tsx                   # React root entry
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── tailwind.config.js
-├── run_backend.py                     # Python backend launcher
-├── start.bat                          # One-click Windows batch launcher
-├── start.ps1                          # PowerShell startup script
-└── README.md                          # Complete project documentation
-```
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   │
+│   ├── index.html
+│   └── package.json
+│
+├── netlify.toml
+├── render.yaml
+├── start.bat
+├── start.ps1
+└── README.md
 
 ---
 
-## 7. MCA Viva Defense Tips
+11. Future Improvements
 
-When presenting this project for your MCA Mini Project evaluation:
-1. **Highlight Static Analysis vs Runtime Execution:** Emphasize that the system analyzes source code statically using Python's standard `ast` module and regex parsers, meaning it is completely safe and does not execute untrusted third-party code.
-2. **Demonstrate Gemini AI Integration:** Showcase how the free Google Gemini API is called via direct REST requests using asynchronous HTTP (`httpx`), keeping the backend lightweight and resilient.
-3. **Showcase the 6 Modules:** Walk the examiners through the tabs corresponding to the 6 synopsis modules:
-   - *Overview:* Metadata & Frameworks
-   - *File Explorer:* File classification and code inspection
-   - *Static Code & AST:* Classes, functions, decorators, and entry points
-   - *Module Graph:* Architecture relationships
-   - *AI Assistant:* Contextual Q&A
-   - *Viva Prep:* Setup guide and oral examination flashcards
-4. **Demonstrate Report Export:** Click "Export Report" to generate a printable PDF or formatted Markdown document summarizing the entire repository analysis.
+- Complete live password recovery verification.
+- Final deployment and production testing.
+- Additional repository analysis improvements.
+- Further enhancements to AI-generated code explanations.
 
 ---
-*Created for MCA Mini Project 2026 • GitHub Project Analyzer*
+
+12. Project Conclusion
+
+RepoMind AI – Extended combines static source code analysis, repository intelligence, Gemini AI and cloud-based user account management into one application.
+
+It helps students understand unfamiliar projects, developers explore codebases and recruiters review technical project structures.
+
+RepoMind AI – Extended is an AI-powered repository intelligence platform that analyzes GitHub repositories and generates detailed insights into source code, architecture, technologies and project structure.
+
+**Project Name:** RepoMind AI – Extended
+
+**Project Domain:** Artificial Intelligence, Web Development and Static Source Code Analysis.
+
+An enhanced and personalized platform featuring AI-powered repository analysis, secure user authentication, persistent cloud storage, saved analysis history and role-based reports.

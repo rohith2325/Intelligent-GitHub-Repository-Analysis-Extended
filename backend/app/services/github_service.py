@@ -49,7 +49,7 @@ class GitHubService:
     def _get_headers(self, custom_token: Optional[str] = None) -> Dict[str, str]:
         headers = {
             "Accept": "application/vnd.github.v3+json",
-            "User-Agent": "GitHub-Project-Analyzer-MCA"
+            "User-Agent": "RepoMind-AI-Extended"
         }
         token = custom_token or settings.GITHUB_TOKEN
         if token and token.strip():

@@ -152,7 +152,7 @@ class VivaService:
         parsed_files: List[ParsedFileInfo]
     ) -> List[VivaQuestion]:
         """
-        Generates realistic, technical MCA viva and project defense questions tailored to the repository.
+        Generates realistic technical interview and project review questions tailored to the repository.
         """
         questions: List[VivaQuestion] = []
         qid = 1

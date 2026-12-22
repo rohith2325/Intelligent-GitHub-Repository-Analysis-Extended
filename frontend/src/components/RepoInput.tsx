@@ -124,7 +124,7 @@ export const RepoInput: React.FC<RepoInputProps> = ({
             <p>✓ Validating URL and querying GitHub REST API</p>
             <p>✓ Inspecting recursive Git Tree and dependency manifests</p>
             <p>✓ Running static AST syntax analysis on source modules</p>
-            <p>✓ Generating setup guide and MCA viva examination questions</p>
+            <p>✓ Generating setup guide and technical interview questions</p>
             <p>✓ Synthesizing architecture overview with Google Gemini</p>
           </div>
         </div>
