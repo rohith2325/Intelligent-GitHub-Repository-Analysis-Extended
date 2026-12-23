@@ -56,7 +56,7 @@ class GeminiService:
                 }
 
             try:
-                async with httpx.AsyncClient(timeout=35.0) as client:
+                async with httpx.AsyncClient(timeout=90.0) as client:
                     resp = await client.post(url, json=payload, headers={"Content-Type": "application/json"})
 
                     if resp.status_code == 200:
