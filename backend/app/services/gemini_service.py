@@ -67,13 +67,23 @@ class GeminiService:
                             if parts:
                                 return parts[0].get("text", "").strip()
 
-                    elif resp.status_code == 429:
-                        # Rate limit reached on free quota
-                        continue
-                    else:
-                        # Other API error, try fallback model
-                        continue
-            except Exception:
+                        else:
+                            try:
+                                error_data = resp.json().get("error", {})
+                                error_message = error_data.get("message", resp.text)
+                            except Exception:
+                                error_message = resp.text
+
+                            print(
+                                f"Gemini API error for {model}: "
+                                f"HTTP {resp.status_code} - {error_message[:500]}"
+                            )
+                            continue
+            except Exception as exc:
+                print(
+                    f"Gemini API request failed for {model}: "
+                    f"{type(exc).__name__}: {exc}"
+                )
                 continue
 
         return ""
