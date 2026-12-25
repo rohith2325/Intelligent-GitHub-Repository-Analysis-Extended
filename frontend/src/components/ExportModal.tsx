@@ -169,7 +169,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               <Download className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">RepoMind AI Reports</h3>
+              <h3 className="text-lg font-bold text-white">Intelligent GitHub Repository Analysis Reports</h3>
               <p className="text-xs text-slate-400">Generate and download repository reports</p>
             </div>
           </div>

@@ -95,7 +95,7 @@ export const Auth: React.FC<AuthProps> = ({
           </div>
 
           <h1 className="text-2xl font-bold text-white">
-            RepoMind AI - Extended
+            Intelligent GitHub Repository Analysis
           </h1>
 
           <p className="text-slate-400 mt-2 text-sm">

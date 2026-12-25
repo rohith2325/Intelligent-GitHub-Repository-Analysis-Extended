@@ -9,7 +9,7 @@ from app.routers import analyze, ai, export
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.VERSION,
-    description="RepoMind AI - Extended: AI-Powered GitHub Repository Analysis and Code Understanding Platform"
+    description="Intelligent GitHub Repository Analysis: AI-Powered GitHub Repository Analysis and Code Understanding Platform"
 )
 
 # Configure CORS for local development and production

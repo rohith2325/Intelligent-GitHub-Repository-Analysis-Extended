@@ -9,7 +9,7 @@ if __name__ == "__main__":
         sys.path.insert(0, backend_dir)
 
     print("=" * 65)
-    print(" RepoMind AI - Extended | Backend Server (FastAPI)")
+    print(" Intelligent GitHub Repository Analysis | Backend Server (FastAPI)")
     print(" AI-Powered GitHub Repository Intelligence Platform")
     print(" API Docs available at: http://127.0.0.1:8002/docs")
     print("=" * 65)

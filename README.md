@@ -1,4 +1,4 @@
-RepoMind AI – Extended
+Intelligent GitHub Repository Analysis
 
 AI-Powered GitHub Repository Intelligence & Code Analysis Platform
 
@@ -12,7 +12,7 @@ AI-Powered GitHub Repository Intelligence & Code Analysis Platform
 
 1. Project Overview
 
-RepoMind AI – Extended is an AI-powered web application designed to analyze GitHub repositories and help developers, students and recruiters understand unfamiliar codebases.
+Intelligent GitHub Repository Analysis is an AI-powered web application designed to analyze GitHub repositories and help developers, students and recruiters understand unfamiliar codebases.
 
 Users can enter a GitHub repository URL and receive detailed information about its structure, technologies, source code, dependencies and architecture.
 
@@ -144,7 +144,7 @@ Supabase Row Level Security policies restrict access to records belonging to the
 
 5. Google Gemini API Configuration
 
-RepoMind AI uses the Google Gemini API for AI-powered functionality.
+Intelligent GitHub Repository Analysis uses the Google Gemini API for AI-powered functionality.
 
 Get an API key
 
@@ -345,13 +345,13 @@ GitHub-Project-Analyzer-master/
 
 12. Project Conclusion
 
-RepoMind AI – Extended combines static source code analysis, repository intelligence, Gemini AI and cloud-based user account management into one application.
+Intelligent GitHub Repository Analysis combines static source code analysis, repository intelligence, Gemini AI and cloud-based user account management into one application.
 
 It helps students understand unfamiliar projects, developers explore codebases and recruiters review technical project structures.
 
-RepoMind AI – Extended is an AI-powered repository intelligence platform that analyzes GitHub repositories and generates detailed insights into source code, architecture, technologies and project structure.
+Intelligent GitHub Repository Analysis is an AI-powered repository intelligence platform that analyzes GitHub repositories and generates detailed insights into source code, architecture, technologies and project structure.
 
-**Project Name:** RepoMind AI – Extended
+**Project Name:** Intelligent GitHub Repository Analysis
 
 **Project Domain:** Artificial Intelligence, Web Development and Static Source Code Analysis.
 

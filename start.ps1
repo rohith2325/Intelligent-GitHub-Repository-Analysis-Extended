@@ -1,5 +1,5 @@
 Write-Host "=====================================================================" -ForegroundColor Cyan
-Write-Host " RepoMind AI - Extended" -ForegroundColor Green
+Write-Host " Intelligent GitHub Repository Analysis" -ForegroundColor Green
 Write-Host " AI-Powered GitHub Repository Intelligence Platform" -ForegroundColor Yellow
 Write-Host "=====================================================================" -ForegroundColor Cyan
 
@@ -11,6 +11,6 @@ Start-Sleep -Seconds 2
 Write-Host "Starting React + Vite Frontend..." -ForegroundColor White
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$PSScriptRoot/frontend'; npm run dev"
 
-Write-Host "`nRepoMind AI - Extended startup initiated!" -ForegroundColor Green
+Write-Host "`nIntelligent GitHub Repository Analysis startup initiated!" -ForegroundColor Green
 Write-Host "Frontend: Check the Vite terminal for its URL." -ForegroundColor Cyan
 Write-Host "Backend API Docs: http://127.0.0.1:8002/docs" -ForegroundColor Cyan

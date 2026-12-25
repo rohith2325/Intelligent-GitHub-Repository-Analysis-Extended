@@ -32,10 +32,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <span className="text-lg font-bold bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">
-                RepoMind AI
+                Intelligent GitHub Repository Analysis
               </span>
               <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                EXTENDED EDITION
+                AI EDITION
               </span>
             </div>
             <p className="text-xs text-slate-400 hidden sm:block">

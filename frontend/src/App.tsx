@@ -272,7 +272,7 @@ export const App: React.FC = () => {
       {/* Footer */}
       <footer className="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500">
         <p>
-          RepoMind AI - Extended • AI-Powered GitHub Repository Intelligence • Built with FastAPI, React, TypeScript, and Google Gemini AI
+          Intelligent GitHub Repository Analysis • AI-Powered GitHub Repository Intelligence • Built with FastAPI, React, TypeScript, and Google Gemini AI
         </p>
       </footer>
     </div>

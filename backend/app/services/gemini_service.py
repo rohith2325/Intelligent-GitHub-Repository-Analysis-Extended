@@ -288,7 +288,7 @@ Return ONLY clean JSON.
             file_list_summary.append(f"- {pf.get('path')} (Functions: {', '.join(fns)})")
 
         system_prompt = (
-            "You are the AI code assistant for RepoMind AI - Extended. "
+            "You are the AI code assistant for Intelligent GitHub Repository Analysis. "
             "Your job is to answer questions about the analyzed repository accurately and clearly. "
             "Where possible, cite specific file paths. If information cannot be verified or is not present "
             "in the repository, communicate uncertainty honestly."
